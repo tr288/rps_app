@@ -1,0 +1,55 @@
+<html>
+<head>
+<title>rps_app</title>
+<style>
+.rpsbut {
+  background-color: pink;
+  color: black;
+  font-size: 20px;
+  margin: 5px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+* {
+  background-color: lightblue;
+}
+</style>
+</head>
+<body>
+<h1 style="text-align:center; color:blue; font-size:100px; margin-top: 50px;">RPS</h1>
+<p style="font-size:40px"><b>r = rock , p = paper , s = scissor</b></p>
+
+<form onsubmit="show(event)">
+  <input type="submit" value="rock" class="rpsbut">
+  <input type="submit" value="paper" class="rpsbut">
+  <input type="submit" value="scissor" class="rpsbut">
+</form>
+
+<h2 id="msg"></h2>
+
+<script>
+function show(event){
+  event.preventDefault();
+  let msg = document.getElementById("msg");
+  let user = event.submitter.value;
+  let choices = ["rock","paper","scissor"];
+  let computer = choices[Math.floor(Math.random() * choices.length)];
+
+  if(user === computer){
+    msg.innerHTML = user + " vs " + computer + " → It's a tie!";
+  } 
+  else if(
+    (user === "rock" && computer === "scissor") ||
+    (user === "paper" && computer === "rock") ||
+    (user === "scissor" && computer === "paper")
+  ){
+    msg.innerHTML = user + " vs " + computer + " → You win!";
+  } 
+  else {
+    msg.innerHTML = user + " vs " + computer + " → Computer wins!";
+  }
+}
+</script>
+</body>
+</html>
